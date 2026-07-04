@@ -442,11 +442,7 @@ max-width: 500px;
 
 .trigger-minion:active + .hidden-content {
   /* Показываем секретный блок */
-  opacity: 1;
-  transform: scale(1) translateX(0);
-  pointer-events: auto;
-  transition: all 0.3s cubic-bezier(0.175,0,885,0,32,1.275); /* Плавное появление с эффектом "пружины" */
-  transition-delay: 10s; /* Немного задержки, чтобы блок не выскакивал мгновенно */
+transform: scale(0.85)
 }
 
 .trigger-minion {
@@ -463,8 +459,9 @@ max-width: 500px;
     -webkit-tap-highlight-color: transparent; /* Убираем эффект подсветки при нажатии на мобильных устройствах */
 }
 
-.hidden-content {
- opacity: 1;
- transform: scale(1) translateX(0);
- pointer-events: auto;
+
+.hidden-content.show {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+  pointer-events: auto;
 }
