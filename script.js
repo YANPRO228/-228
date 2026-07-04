@@ -103,3 +103,22 @@ function sendOrder() {
     console.log("Данные заказа:", orderData);
     // Дальше отправляете этот объект на сервер или в Telegram-бота
 }
+
+let clickCount = 0;
+const minion = document.getElementById('minion-clicker');
+const secretBox = document.getElementById('secret-box');
+
+minion.addEventListener('click', () => {
+  clickCount++;
+  
+  // Если кликнули 50 раз — показываем секрет!
+  if (clickCount === 50) {
+    secretBox.classList.add('show');
+    
+    // Через 8 секунд секрет автоматически закроется, а счетчик сбросится
+    setTimeout(() => {
+      secretBox.classList.remove('show');
+      clickCount = 0;
+    }, 8000); 
+  }
+});

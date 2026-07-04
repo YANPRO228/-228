@@ -10,6 +10,10 @@
 body {
     background-color: #f8f9fa;
     color: #333;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 10px;
+    overflow-x: hidden;
 }
 
 .container {
@@ -22,9 +26,8 @@ body {
 header {
     background-color: #fff;
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    position: relative;
-    top: 0;
-    z-index: 100;
+    padding: 10px 0;
+    text-align: center;
 }
 
 .header-container {
@@ -35,9 +38,10 @@ header {
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: #ff4757;
+    width:auto;
+    height: auto;
+    display: block;
+    margin:10 px auto 20px auto;
 }
 
 nav a {
@@ -240,6 +244,19 @@ margin-bottom: 12px;
   scroll-snap-align: start; 
 }
 
+.logo {
+    width:120px;
+    height: auto;
+    display: block;
+    margin:15px auto;
+}
+
+@media (max-width: 768px) {
+    .logo {
+        width: 120px;
+    }
+}
+
 .logo-block {
     display: flex;
     align-items: center;
@@ -283,6 +300,7 @@ max-width: 500px;
 .delivery-field {
     display: flex;
     gap:15px;
+    flex-wrap: wrap;
 }
 .form-group {
     display: flex;
@@ -360,24 +378,9 @@ max-width: 500px;
   right: 0;           /* Прижимаем к правому краю */
   z-index: 9999;
   display: flex;
-  align-items: center;
-  flex-direction: row-reverse; /* Чтобы секретное окно выезжало ВЛЕВО от миньона */
-  gap: 15px;
-}
-
-/* --- 1. АНИМАЦИЯ ПОДГЛЯДЫВАНИЯ МИНЬОНА --- */
-.trigger-minion {
-  width: 110px;       /* Размер выглядывающего миньона */
-  cursor: pointer;
-  right: -45px;       /* Прячем половину тела за экран */
-  position: relative;
-  user-select: none;
-  -webkit-user-select: none;
-  
-  /* Бесконечная плавная анимация подглядывания */
-  animation: minionPeekAnimation 5s ease-in-out infinite;
-  transform-origin: bottom right;
-  transition: transform 0.2s ease;
+    align-items: center;
+    flex-direction: column;
+    gap: 15px;
 }
 
 .minion-icon {
@@ -408,7 +411,7 @@ max-width: 500px;
   opacity: 0;
   transform: scale(0.7) translateX(30px);
   pointer-events: none;
-  transition: all 0.1s ease;
+  transition: all 0.3s cubic-bezier(0.175,0.885,0.32,1.275); /* Плавное появление с эффектом "пружины" */
 }
 
 .secret-photo {
@@ -433,6 +436,7 @@ max-width: 500px;
   /* Останавливаем анимацию покачивания и фиксируем его, слегка сжимая */
   animation-play-state: paused; 
   transform: translateX(-25px) scale(0.9) !important;
+  transform: scale(0.85)
 }
 
 
@@ -443,4 +447,24 @@ max-width: 500px;
   pointer-events: auto;
   transition: all 0.3s cubic-bezier(0.175,0,885,0,32,1.275); /* Плавное появление с эффектом "пружины" */
   transition-delay: 10s; /* Немного задержки, чтобы блок не выскакивал мгновенно */
+}
+
+.trigger-minion {
+    width: 100px;
+    cursor: pointer;
+    right: -45px;
+    position: relative;
+    animation: minionPeekAnimation 5s ease-in-out infinite;
+    transform-origin: bottom right;
+    transition: transform 0.1s ease;
+    -webkit-touch-callout: none; /* Отключаем контекстное меню на iOS */
+    -webkit-user-select: none; /* Отключаем выделение текста на iOS */
+    user-select: none; /* Отключаем выделение текста на других устройствах */
+    -webkit-tap-highlight-color: transparent; /* Убираем эффект подсветки при нажатии на мобильных устройствах */
+}
+
+.hidden-content {
+ opacity: 1;
+ transform: scale(1) translateX(0);
+ pointer-events: auto;
 }
